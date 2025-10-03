@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add To Cart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="media.css">
+</head>
+<body>
+    <div class="card">
+        <img src="i.jpg" alt="" id="mainImage">
+        
+        <h1>Shoes</h1>
+        <div class="yellow-stars">
+            <span class="star" onclick="rateProduct(1)">&#9733;</span>
+            <span class="star" onclick="rateProduct(2)">&#9733;</span>
+            <span class="star" onclick="rateProduct(3)">&#9733;</span>
+            <span class="star" onclick="rateProduct(4)">&#9733;</span>
+            <span class="star" onclick="rateProduct(5)">&#9733;</span>
+        </div>
+        <div class="colors-to-be-choose-for-shoes">
+            <div class="color1" onclick="document.getElementById" style="background-color: orange;"></div>
+            <script>
+                document.querySelector(".color1").onclick = function(){
+                    document.querySelector(".card img").src = "i.jpg";
+                }
+
+            </script>
+            <div class="color2" style="background-color: blue;">
+                <script>
+                    document.querySelector(".color2").onclick = function(){
+                        document.querySelector(".card img").src = "i (1).jpg";
+                    }
+                </script>
+            </div>
+            <div class="color4" style="background-color: black;">
+                <script>
+                    document.querySelector(".color4").onclick = function(){
+                        document.querySelector(".card img").src = "i (2).jpg";
+                    }
+                </script>
+            </div>
+            <div class="color3" style="background-color: #f7f7f7;">
+                <script>
+                    document.querySelector(".color3").onclick = function(){
+                        document.querySelector(".card img").src = "i (3).jpg";
+                    }
+                </script>
+            </div>
+        </div>
+        <center>
+<div id="count">0</div>
+<button id="increment">+</button>
+<button id="decrement">-</button>
+<button id="reset">Reset</button>
+<script>
+    document.querySelector("#reset").onclick = function(){
+        alert("Count reset to zero.");
+    }
+</script>
+<br><br>
+<button class="unique-hover-btn">Add To Cart</button>
+<script>
+    document.querySelector(".unique-hover-btn").onclick = function(){
+        alert("Item added to cart!");
+    }
+
+
+</script>
+<script>
+    let count = 0;
+
+    const countDisplay = document.getElementById('count');
+    const incrementButton = document.getElementById('increment');
+    const decrementButton = document.getElementById('decrement');
+    const resetButton = document.getElementById('reset');
+
+    function updateDisplay() {
+        countDisplay.textContent = count;
+    }
+
+    incrementButton.addEventListener('click', () => {
+        count++;
+        updateDisplay();
+    });
+
+    decrementButton.addEventListener('click', () => {
+        count--;
+        if (count < 0) {
+            count = 0; 
+            alert("Count cannot go below zero.");
+        }
+        updateDisplay();
+    });
+
+    resetButton.addEventListener('click', () => {
+        count = 0;
+        updateDisplay();
+    });
+    updateDisplay();
+</script>
+</center>
+    </div>
+</body>
+</html>
